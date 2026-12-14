@@ -10,7 +10,8 @@ from os.path import join
 
 EXCUSE = (
     "Sorry I'm late — I left on time, then remembered who I am "
-    "and went back for my keys, my wallet, and my dignity."
+    "and went back for my keys, my wallet, and the version of "
+    "me that had it together."
 )
 
 
