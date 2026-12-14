@@ -1,22 +1,25 @@
-"""Write the late excuse line to entry.txt.
+"""Emit the sendable late excuse.
 
-The excuse text is fixed: no input, no randomness, no network.
-Running this twice produces byte-identical output.
-The output directory comes from MAKEFUN_OUTPUT_DIR when set,
-and defaults to /output, where the grader reads entry.txt.
+Leaving on time was never the problem; leaving as a person who
+had remembered everything, dignity included, was the problem.
+One fixed line, written identically on every single run.
 """
 
-import os
+from os import environ, makedirs
+from os.path import join
 
-LINE = "Sorry I'm late — I left on time, then remembered who I am and went back for my keys, my wallet, and my dignity."
+EXCUSE = (
+    "Sorry I'm late — I left on time, then remembered who I am "
+    "and went back for my keys, my wallet, and my dignity."
+)
 
 
-def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+def apologise() -> None:
+    target_dir = environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    makedirs(target_dir, exist_ok=True)
+    with open(join(target_dir, "entry.txt"), "w", encoding="utf-8") as sink:
+        sink.write(EXCUSE)
 
 
 if __name__ == "__main__":
-    main()
+    apologise()
